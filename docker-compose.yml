@@ -4,4 +4,4 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     ports:
-      - "8000:5173"
+      - "3000:5173"
