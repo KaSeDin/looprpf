@@ -5,3 +5,9 @@ services:
       dockerfile: Dockerfile
     ports:
       - "3000:5173"
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
