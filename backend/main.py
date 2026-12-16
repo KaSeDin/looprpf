@@ -1,6 +1,10 @@
-def main():
-    print("Hello from backend!")
+from fastapi import FastAPI
+
+app = FastAPI(title="LoopRPF Backend")
+
+@app.get("/health")
+def health_check():
+    return {"status":"ok"}
 
 
-if __name__ == "__main__":
-    main()
+
