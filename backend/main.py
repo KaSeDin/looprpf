@@ -1,19 +1,15 @@
-from fastapi import APIRouter, FastAPI, Request
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from jwt.exceptions import InvalidTokenError
 from exceptions.exception_handlers import register_exception_handler
 import components.models
 from components.jwt_tokens import decode_access_token,refresh_access_token
-from users import controller as users
-from roles import controller as roles
-from auth import controller as auth
+from components.router import api_router
 
 _PUBLIC_PATHS = {
     "/health",
-    "/api/auth/login",
-    # "/api/users",
-    # "/api/roles"
+    "/api/auth/login"
 }
 
 
@@ -83,8 +79,4 @@ def protected_endpoint(request: Request):
     }
 
 
-api_router = APIRouter(prefix="/api")
-api_router.include_router(users.router)
-api_router.include_router(roles.router)
-api_router.include_router(auth.router)
 app.include_router(api_router)
