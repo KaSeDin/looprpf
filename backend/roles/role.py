@@ -26,8 +26,7 @@ class Role(Base):
     name: Mapped[str] = mapped_column(String(30), nullable=False)
     created_by: Mapped[UUID] = mapped_column(
             Uuid(as_uuid=True),
-            ForeignKey("users.id", ondelete="RESTRICT"),
-            nullable=False,
+            ForeignKey("users.id", ondelete="RESTRICT")
         )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
