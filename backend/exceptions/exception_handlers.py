@@ -1,7 +1,7 @@
 from fastapi import Request,FastAPI,status
 from fastapi.responses import JSONResponse
 import exceptions.exceptions as exc
-
+from fastapi.exceptions import RequestValidationError
 
 def register_exception_handler(app:FastAPI) -> None:
 
@@ -39,3 +39,11 @@ def register_exception_handler(app:FastAPI) -> None:
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             content={"error": "unprocessable_content", "detail": exc.message},
         )
+
+    @app.exception_handler(RequestValidationError)
+    async def handle_not_found(request:Request,exc:RequestValidationError) -> JSONResponse:
+        return JSONResponse(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            content={"error": "unprocessable_content", "detail": exc.errors()[0]["msg"]},
+        )
+    
