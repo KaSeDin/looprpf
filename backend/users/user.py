@@ -1,6 +1,6 @@
 from datetime import datetime
 from uuid import UUID, uuid4
-
+import exceptions.exceptions as exc
 from email_validator import EmailNotValidError, validate_email
 from sqlalchemy import (
     Boolean,
@@ -18,6 +18,7 @@ from components.base import Base
 
 class User(Base):
     __tablename__ = "users"
+    __table_args__ = ()
 
     id: Mapped[UUID] = mapped_column(
         Uuid(as_uuid=True),
@@ -52,7 +53,7 @@ class User(Base):
     @validates("name")
     def validate_name(self, _key: str, value: str) -> str:
         if not isinstance(value, str) or not 6 <= len(value) <= 30:
-            raise ValueError("name must be between 6 and 30 characters")
+            raise exc.ValueError("Name must be between 6 and 30 characters")
         return value
 
     @validates("email")
@@ -60,4 +61,4 @@ class User(Base):
         try:
             return validate_email(value, check_deliverability=False).normalized
         except (EmailNotValidError, TypeError) as error:
-            raise ValueError("email must be a valid email address") from error
+            raise exc.ValueError("Email must be a valid email address") from error
