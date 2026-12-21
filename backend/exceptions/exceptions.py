@@ -9,3 +9,12 @@ class DuplicateRoleError(AppError):
 
 class RoleNotFound(AppError):
     pass
+
+class UserNotFound(AppError):
+    pass
+
+class DuplicateUserError(AppError):
+    pass
+
+class ValueError(AppError):
+    pass
