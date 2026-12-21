@@ -12,8 +12,8 @@ import re
 
 _PUBLIC_PATHS = {
     "/health",
-    "/api/users",
-    "/api/roles"
+    # "/api/users",
+    # "/api/roles"
 }
 
 
