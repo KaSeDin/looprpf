@@ -18,3 +18,24 @@ def register_exception_handler(app:FastAPI) -> None:
             status_code=status.HTTP_404_NOT_FOUND,
             content={"error": "role_does_not_exist", "detail": exc.message},
         )
+
+    @app.exception_handler(exc.UserNotFound)
+    async def handle_not_found(request:Request,exc:exc.UserNotFound) -> JSONResponse:
+        return JSONResponse(
+            status_code=status.HTTP_404_NOT_FOUND,
+            content={"error": "user_does_not_exist", "detail": exc.message},
+        )
+
+    @app.exception_handler(exc.DuplicateUserError)
+    async def handle_not_found(request:Request,exc:exc.DuplicateUserError) -> JSONResponse:
+        return JSONResponse(
+            status_code=status.HTTP_409_CONFLICT,
+            content={"error": "user_already_exist", "detail": exc.message},
+        )
+
+    @app.exception_handler(exc.ValueError)
+    async def handle_not_found(request:Request,exc:exc.ValueError) -> JSONResponse:
+        return JSONResponse(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            content={"error": "unprocessable_content", "detail": exc.message},
+        )
