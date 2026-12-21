@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta, timezone
-from typing import Any
+from typing import Any, Literal
 
 import jwt
 
@@ -7,6 +7,7 @@ from .config import settings
 
 
 _JWT_ALGORITHM = "HS256"
+_TokenType = Literal["access", "refresh"]
 
 
 def _get_signing_key() -> str:
@@ -21,40 +22,83 @@ def _get_signing_key() -> str:
     return value
 
 
-def create_access_token(
+def _create_token(
     user_id: str | int,
     role: str,
-    expires_delta: timedelta | None = None,
+    token_type: _TokenType,
+    lifetime: timedelta,
+    now: datetime,
+    signing_key: str,
 ) -> str:
-    """Create a signed JWT containing the user ID and role."""
-    if isinstance(user_id, bool) or not isinstance(user_id, (str, int)):
-        raise TypeError("user_id must be a string or integer")
-    if not isinstance(role, str) or not role.strip():
-        raise ValueError("role must be a non-empty string")
-
-    now = datetime.now(timezone.utc)
-    lifetime = (
-        expires_delta
-        if expires_delta is not None
-        else timedelta(minutes=settings.jwt_access_token_expire_minutes)
-    )
     if lifetime <= timedelta(0):
         raise ValueError("token lifetime must be greater than zero")
 
     payload = {
         "user_id": str(user_id),
         "role": role,
+        "token_type": token_type,
         "iat": now,
         "exp": now + lifetime,
     }
-    return jwt.encode(payload, _get_signing_key(), algorithm=_JWT_ALGORITHM)
+    return jwt.encode(payload, signing_key, algorithm=_JWT_ALGORITHM)
 
+
+def create_tokens(user_id: str | int, role: str) -> tuple[str, str]:
+    """Create an access token and a refresh token, in that order."""
+    if isinstance(user_id, bool) or not isinstance(user_id, (str, int)):
+        raise TypeError("user_id must be a string or integer")
+    if not isinstance(role, str) or not role.strip():
+        raise ValueError("role must be a non-empty string")
+
+    now = datetime.now(timezone.utc)
+    signing_key = _get_signing_key()
+    access_token = _create_token(
+        user_id,
+        role,
+        "access",
+        timedelta(minutes=settings.jwt_access_token_expire_minutes),
+        now,
+        signing_key,
+    )
+    refresh_token = _create_token(
+        user_id,
+        role,
+        "refresh",
+        timedelta(minutes=settings.jwt_refresh_token_expire_minutes),
+        now,
+        signing_key,
+    )
+    return access_token, refresh_token
+
+def create_access_token_from_refresh_token(refresh_token: str) -> str:
+    claims = jwt.decode(
+        refresh_token,
+        _get_signing_key(),
+        algorithms=[_JWT_ALGORITHM],
+        options={"require": ["user_id", "role", "token_type", "exp"]},
+    )
+
+    if claims["token_type"] != "refresh":
+        raise jwt.InvalidTokenError("Token is not a refresh token")
+
+    now = datetime.now(timezone.utc)
+    return _create_token(
+        claims["user_id"],
+        claims["role"],
+        "access",
+        timedelta(minutes=settings.jwt_access_token_expire_minutes),
+        now,
+        _get_signing_key(),
+    )
 
 def decode_access_token(token: str) -> dict[str, Any]:
     """Validate a signed JWT and return its claims."""
-    return jwt.decode(
+    claims = jwt.decode(
         token,
         _get_signing_key(),
         algorithms=[_JWT_ALGORITHM],
-        options={"require": ["user_id", "role", "exp"]},
+        options={"require": ["user_id", "role", "token_type", "exp"]},
     )
+    if claims["token_type"] != "access":
+        raise jwt.InvalidTokenError("Token is not an access token")
+    return claims
