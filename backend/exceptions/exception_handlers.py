@@ -46,4 +46,3 @@ def register_exception_handler(app:FastAPI) -> None:
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             content={"error": "unprocessable_content", "detail": exc.errors()[0]["msg"]},
         )
-    
