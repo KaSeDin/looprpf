@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
-
+from uuid import UUID
 import jwt
 
 from .config import settings
@@ -43,9 +43,9 @@ def _create_token(
     return jwt.encode(payload, signing_key, algorithm=_JWT_ALGORITHM)
 
 
-def create_tokens(user_id: str | int, role: str) -> tuple[str, str]:
+def create_tokens(user_id: UUID | int, role: str) -> tuple[str, str]:
     """Create an access token and a refresh token, in that order."""
-    if isinstance(user_id, bool) or not isinstance(user_id, (str, int)):
+    if isinstance(user_id, bool) or not isinstance(user_id, (str, UUID)):
         raise TypeError("user_id must be a string or integer")
     if not isinstance(role, str) or not role.strip():
         raise ValueError("role must be a non-empty string")
@@ -70,7 +70,7 @@ def create_tokens(user_id: str | int, role: str) -> tuple[str, str]:
     )
     return access_token, refresh_token
 
-def create_access_token_from_refresh_token(refresh_token: str) -> str:
+def refresh_access_token(refresh_token: str) -> str:
     claims = jwt.decode(
         refresh_token,
         _get_signing_key(),

@@ -56,3 +56,25 @@ def delete_user_by_id(user_id: UUID, db: Session) -> None:
 
     user.is_active = False
     db.flush()
+
+
+def get_user_by_email(email: str, db: Session) -> dto.UserResponse:
+    user = db.scalar(
+        select(User).where(
+            User.email==email,
+            User.is_active.is_(True),
+        )
+    )
+    
+    if user is None or not user.is_active:
+        raise exc.UserNotFound("User not found")
+
+    role = role_services.get_role_by_id(user.role_id, db)
+    return dto.UserResponse(
+        id=user.id,
+        name=user.name,
+        email=user.email,
+        role=role.name,
+        created_at=user.created_at,
+        updated_at=user.updated_at,
+    )
