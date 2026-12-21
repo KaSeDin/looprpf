@@ -70,7 +70,7 @@ def create_tokens(user_id: UUID | int, role: str) -> tuple[str, str]:
     )
     return access_token, refresh_token
 
-def create_access_token_from_refresh_token(refresh_token: str) -> str:
+def refresh_access_token(refresh_token: str) -> str:
     claims = jwt.decode(
         refresh_token,
         _get_signing_key(),
