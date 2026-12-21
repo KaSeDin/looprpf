@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     database_url: SecretStr | None = None
     jwt_secret_key: SecretStr | None = None
     jwt_access_token_expire_minutes: int = Field(default=30, gt=0)
+    seed_admin_email: str | None = None
+    seed_admin_password: SecretStr | None = None
 
 
 settings = Settings()
