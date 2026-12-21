@@ -1,5 +1,6 @@
 import bcrypt
-from backend.components.config import settings
+
+from .config import settings
 
 
 def _encode_password(password: str) -> bytes:
