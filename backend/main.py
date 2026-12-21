@@ -1,17 +1,19 @@
-from fastapi import FastAPI, Request
+from fastapi import APIRouter, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from jwt.exceptions import InvalidTokenError
 
 from components.jwt_tokens import decode_access_token
+from users import controller as users
+from roles import controller as roles
 
 _PUBLIC_PATHS = {
     "/health",
-    "/docs",
-    "/docs/oauth2-redirect",
-    "/openapi.json",
-    "/redoc",
+    "/api/users",
+    "/api/roles"
 }
+
+
 
 app = FastAPI(title="LoopRPF Backend")
 
@@ -62,3 +64,9 @@ def protected_endpoint(request: Request):
         "user_id": request.state.user_id,
         "role": request.state.role,
     }
+
+
+api_router = APIRouter(prefix="/api")
+api_router.include_router(users.router)
+api_router.include_router(roles.router)
+app.include_router(api_router)
