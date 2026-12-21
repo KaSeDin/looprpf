@@ -18,3 +18,6 @@ class DuplicateUserError(AppError):
 
 class ValueError(AppError):
     pass
+
+class UnauthorizedUserError(AppError):
+    pass

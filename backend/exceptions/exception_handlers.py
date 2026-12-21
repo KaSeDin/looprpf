@@ -46,3 +46,10 @@ def register_exception_handler(app:FastAPI) -> None:
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             content={"error": "unprocessable_content", "detail": exc.errors()[0]["msg"]},
         )
+
+    @app.exception_handler(exc.UnauthorizedUserError)
+    async def handle_not_found(request:Request,exc:exc.UnauthorizedUserError) -> JSONResponse:
+        return JSONResponse(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            content={"error": "unauthroized_user", "detail": exc.message},
+        )

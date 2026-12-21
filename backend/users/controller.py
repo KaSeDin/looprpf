@@ -18,6 +18,6 @@ def create_user(data:dto.UserCreate,db:dbsession):
     return services.create_user(data,db)
 
 @router.delete("/")
-def delete_user(request:Request,data:dto.UserDelete,db:dbsession):
+def delete_user(request:Request,db:dbsession):
     user_id = getattr(request.state, "user_id", None)
-    return services.delete_user_by_email(user_id,data,db)
+    return services.delete_user_by_id(user_id,db)

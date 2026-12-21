@@ -23,3 +23,11 @@ class UserDelete(BaseModel):
 
     email: str
     password: str
+
+class UserCredentials(BaseModel):
+    model_config=ConfigDict(from_attributes=True)
+    
+    id: UUID
+    email: str
+    password : str
+    role: str
