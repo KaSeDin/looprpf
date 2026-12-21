@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from jwt.exceptions import InvalidTokenError
 
+import components.models
 from components.jwt_tokens import decode_access_token
 from users import controller as users
 from roles import controller as roles

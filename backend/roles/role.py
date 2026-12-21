@@ -24,10 +24,11 @@ class Role(Base):
         default=uuid4,
     )
     name: Mapped[str] = mapped_column(String(30), nullable=False)
-    created_by: Mapped[UUID] = mapped_column(
-            Uuid(as_uuid=True),
-            ForeignKey("users.id", ondelete="RESTRICT")
-        )
+    created_by: Mapped[UUID | None] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id", ondelete="RESTRICT"),
+        nullable=True,
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False,

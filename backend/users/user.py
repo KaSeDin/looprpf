@@ -20,7 +20,10 @@ from components.base import Base
 class User(Base):
     __tablename__ = "users"
     __table_args__ = (
-        CheckConstraint("length(name) BETWEEN 6 AND 30",name="ck_users_name_length",)
+        CheckConstraint(
+            "length(name) BETWEEN 6 AND 30",
+            name="ck_users_name_length",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(
