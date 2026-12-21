@@ -5,6 +5,14 @@ export const API_ENDPOINTS = {
     path: '/health',
     method: 'GET',
   },
+  currentUser: {
+    path: '/api/auth/me',
+    method: 'GET',
+  },
+  loginUser: {
+    path: '/api/auth/login',
+    method: 'POST',
+  },
 }
 
 const ACCESS_TOKEN_KEY = 'looprpf.accessToken'
@@ -38,6 +46,36 @@ export function clearAuthTokens() {
 export function getAuthHeaders() {
   const accessToken = getAccessToken()
   return accessToken ? { Authorization: `Bearer ${accessToken}` } : {}
+}
+
+export async function login(email, password) {
+  const endpoint = API_ENDPOINTS.loginUser
+  const response = await fetch(`${API_BASE_URL}${endpoint.path}`, {
+    method: endpoint.method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  })
+
+  if (!response.ok) {
+    throw new Error(`${endpoint.method} ${endpoint.path} failed: ${response.status} ${response.statusText}`)
+  }
+
+  const tokens = await response.json()
+  setAuthTokens({
+    accessToken: tokens.accesstoken,
+    refreshToken: tokens.refreshtoken,
+  })
+
+  return tokens
+}
+
+export function getCurrentUser() {
+  const endpoint = API_ENDPOINTS.currentUser
+
+  return fetch(`${API_BASE_URL}${endpoint.path}`, {
+    method: endpoint.method,
+    headers: getAuthHeaders(),
+  })
 }
 
 export function getRefreshAuthHeaders() {

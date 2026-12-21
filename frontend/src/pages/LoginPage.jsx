@@ -1,13 +1,39 @@
 import { useState } from 'react'
+import { login } from '../api.jsx'
 
 function LoginPage(){
     const [passwordVisible, setPasswordVisible] = useState(false)
+    const [loginError, setLoginError] = useState('')
+    const [isSubmitting, setIsSubmitting] = useState(false)
+
+    async function handleSubmit(event) {
+        event.preventDefault()
+        setLoginError('')
+        setIsSubmitting(true)
+
+        const formData = new FormData(event.currentTarget)
+        const email = formData.get('email')
+        const password = formData.get('password')
+
+        try {
+            await login(
+                typeof email === 'string' ? email : '',
+                typeof password === 'string' ? password : '',
+            )
+            window.history.replaceState({}, '', '/home')
+            window.dispatchEvent(new PopStateEvent('popstate'))
+        } catch {
+            setLoginError('Unable to sign in. Check your email and password and try again.')
+        } finally {
+            setIsSubmitting(false)
+        }
+    }
 
     return (
         <div id="app">
             <div className="login">
                 <div className="lwrap">
-                    <form className="lcard glass" id="loginForm" noValidate>
+                    <form className="lcard glass" id="loginForm" noValidate onSubmit={handleSubmit}>
                         <div className="llogo" aria-label="signal78">
                             s
                             <span className="li">
@@ -27,7 +53,7 @@ function LoginPage(){
                             Email
                         </label>
                         <div className="in">
-                            <input id="email" type="email" autoComplete="username" defaultValue="admin@sedin.example"/>
+                            <input id="email" name="email" type="email" autoComplete="username" defaultValue="admin@sedin.example"/>
                         </div>
                         <label className="fl" htmlFor="pw">
                             Password
@@ -35,6 +61,7 @@ function LoginPage(){
                         <div className="in">
                             <input
                                 id="pw"
+                                name="password"
                                 type={passwordVisible ? 'text' : 'password'}
                                 autoComplete="current-password"
                             />
@@ -51,8 +78,9 @@ function LoginPage(){
                                 </svg>
                             </button>
                         </div>
-                        <button className="btn dark" type="submit">
-                            Sign In &nbsp;→
+                        {loginError && <p role="alert">{loginError}</p>}
+                        <button className="btn dark" type="submit" disabled={isSubmitting}>
+                            {isSubmitting ? 'Signing in…' : 'Sign In →'}
                         </button>
                     </form>
                 <p
