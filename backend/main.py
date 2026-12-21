@@ -8,6 +8,7 @@ import components.models
 from components.jwt_tokens import decode_access_token,refresh_access_token
 from users import controller as users
 from roles import controller as roles
+from auth import controller as auth
 import re 
 
 _PUBLIC_PATHS = {
