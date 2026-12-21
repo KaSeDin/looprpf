@@ -17,7 +17,7 @@ def get_role(role_id: UUID, db: dbsession):
     return services.get_role_by_id(role_id, db)
 
 
-@router.post("", response_model=dto.RoleResponse, status_code=status.HTTP_201_CREATED)
+@router.post("/", response_model=dto.RoleResponse, status_code=status.HTTP_201_CREATED)
 def create_role(data: dto.RoleCreate, db: dbsession):
     return services.create_role(data, db)
 
