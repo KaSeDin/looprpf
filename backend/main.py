@@ -16,8 +16,7 @@ _PUBLIC_PATHS = {
     # "/api/roles"
 }
 
-
-_ROLE_ID_GET_PATTERN = re.compile(r"^/api/users/[^/]+/?$")
+_ROLE_ID_GET_PATTERN = re.compile(r"^/api/auth/[^/]+/?$")
 app = FastAPI(title="LoopRPF Backend")
 
 register_exception_handler(app)
@@ -74,4 +73,5 @@ def protected_endpoint(request: Request):
 api_router = APIRouter(prefix="/api")
 api_router.include_router(users.router)
 api_router.include_router(roles.router)
+api_router.include_router(auth.router)
 app.include_router(api_router)

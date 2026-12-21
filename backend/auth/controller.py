@@ -10,4 +10,4 @@ dbsession=Annotated[Session,Depends(get_db)]
 
 @router.get("/login",response_model=dto.TokenResponse)
 def get_user(data:dto.AuthLogin,db:dbsession):
-    return services.get_tokens()
+    return services.get_tokens_from_login(data,db)
