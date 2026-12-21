@@ -1,4 +1,8 @@
+import { useState } from 'react'
+
 function LoginPage(){
+    const [passwordVisible, setPasswordVisible] = useState(false)
+
     return (
         <div id="app">
             <div className="login">
@@ -29,8 +33,19 @@ function LoginPage(){
                             Password
                         </label>
                         <div className="in">
-                            <input id="pw" type="password" autoComplete="current-password"/>
-                            <button type="button" className="eye" id="togglePw" aria-label="Hide password">
+                            <input
+                                id="pw"
+                                type={passwordVisible ? 'text' : 'password'}
+                                autoComplete="current-password"
+                            />
+                            <button
+                                type="button"
+                                className="eye"
+                                id="togglePw"
+                                aria-label={passwordVisible ? 'Hide password' : 'Show password'}
+                                aria-pressed={passwordVisible}
+                                onClick={() => setPasswordVisible((visible) => !visible)}
+                            >
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                     <path d="M12 5C6.5 5 2.7 9 1.5 12c1.2 3 5 7 10.500 7s9.300-4 10.500-7C21.300 9 17.500 5 12 5zm0 11.500A4.500 4.500 0 1 1 12 7.500a4.500 4.500 0 0 1 0 9zm0-7a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"></path>
                                 </svg>
