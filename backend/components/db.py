@@ -15,10 +15,8 @@ class Base(DeclarativeBase):
 
 
 class Database:
-    def __init__(self, database_url: str | SecretStr | None = None):
-        configured_url = (
-            database_url if database_url is not None else settings.database_url
-        )
+    def __init__(self):
+        configured_url = settings.database_url
         if isinstance(configured_url, SecretStr):
             configured_url = configured_url.get_secret_value()
         if not configured_url:
