@@ -4,7 +4,6 @@ import exceptions.exceptions as exc
 from email_validator import EmailNotValidError, validate_email
 from sqlalchemy import (
     Boolean,
-    CheckConstraint,
     DateTime,
     ForeignKey,
     String,

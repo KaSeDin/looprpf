@@ -8,6 +8,7 @@ import components.models
 from components.jwt_tokens import decode_access_token
 from users import controller as users
 from roles import controller as roles
+import re 
 
 _PUBLIC_PATHS = {
     "/health",
@@ -16,7 +17,7 @@ _PUBLIC_PATHS = {
 }
 
 
-
+_ROLE_ID_GET_PATTERN = re.compile(r"^/api/users/[^/]+/?$")
 app = FastAPI(title="LoopRPF Backend")
 
 register_exception_handler(app)
@@ -32,7 +33,7 @@ app.add_middleware(
 
 @app.middleware("http")
 async def require_jwt_for_protected_routes(request: Request, call_next):
-    if request.method == "OPTIONS" or request.url.path in _PUBLIC_PATHS:
+    if request.method == "OPTIONS" or request.url.path in _PUBLIC_PATHS or _ROLE_ID_GET_PATTERN.match(request.url.path):
         return await call_next(request)
 
     authorization = request.headers.get("Authorization", "").split()
