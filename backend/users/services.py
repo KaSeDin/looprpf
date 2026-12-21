@@ -78,3 +78,24 @@ def get_user_by_email(email: str, db: Session) -> dto.UserResponse:
         created_at=user.created_at,
         updated_at=user.updated_at,
     )
+
+
+def get_user_credentials(email:str,db:Session) -> dto.UserCredentials:
+    user = db.scalar(
+        select(User).where(
+            User.email==email,
+            User.is_active.is_(True),
+        )
+    )
+    
+    if user is None or not user.is_active:
+        raise exc.UserNotFound("User not found")
+
+    role = role_services.get_role_by_id(user.role_id, db)
+
+    return dto.UserCredentials(
+        id=user.id,
+        password=user.password_hash,
+        email=user.email,
+        role=role.name
+    )
