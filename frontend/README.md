@@ -18,12 +18,6 @@ npm run dev
 npm run build
 ```
 
-## Unit tests
-
-```sh
-npm test
-```
-
 ## End-to-end tests
 
 ```sh

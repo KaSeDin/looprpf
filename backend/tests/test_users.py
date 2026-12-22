@@ -42,7 +42,7 @@ class UserEndpointTests(unittest.TestCase):
                 )
             )
             if user_role is None:
-                user_role = Role(name="TEST_USER")
+                user_role = Role(name="USER")
                 db.add(user_role)
                 db.flush()
                 cls.created_default_role = True
@@ -116,7 +116,7 @@ class UserEndpointTests(unittest.TestCase):
         result = response.json()
         self.assertEqual(result["name"], payload["name"])
         self.assertEqual(result["email"], payload["email"])
-        self.assertEqual(result["role"], "TEST_USER")
+        self.assertEqual(result["role"], "USER")
         self.assertNotIn("password", result)
 
     def test_duplicate_user_creation_returns_conflict(self):
@@ -194,5 +194,5 @@ class UserEndpointTests(unittest.TestCase):
         self.assertEqual(result["id"], str(self.user_id))
         self.assertEqual(result["name"], "User Test Account")
         self.assertEqual(result["email"], self.email)
-        self.assertEqual(result["role"], "TEST_USER")
+        self.assertEqual(result["role"], "USER")
         self.assertNotIn("password", result)
