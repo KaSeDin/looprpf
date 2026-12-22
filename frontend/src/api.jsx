@@ -26,21 +26,21 @@ export function setAuthTokens({ accessToken, refreshToken }) {
     throw new TypeError('refreshToken must be a non-empty string')
   }
 
-  window.sessionStorage.setItem(ACCESS_TOKEN_KEY, accessToken)
-  window.sessionStorage.setItem(REFRESH_TOKEN_KEY, refreshToken)
+  window.localStorage.setItem(ACCESS_TOKEN_KEY, accessToken)
+  window.localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken)
 }
 
 export function getAccessToken() {
-  return window.sessionStorage.getItem(ACCESS_TOKEN_KEY)
+  return window.localStorage.getItem(ACCESS_TOKEN_KEY)
 }
 
 export function getRefreshToken() {
-  return window.sessionStorage.getItem(REFRESH_TOKEN_KEY)
+  return window.localStorage.getItem(REFRESH_TOKEN_KEY)
 }
 
 export function clearAuthTokens() {
-  window.sessionStorage.removeItem(ACCESS_TOKEN_KEY)
-  window.sessionStorage.removeItem(REFRESH_TOKEN_KEY)
+  window.localStorage.removeItem(ACCESS_TOKEN_KEY)
+  window.localStorage.removeItem(REFRESH_TOKEN_KEY)
 }
 
 export function getAuthHeaders() {
