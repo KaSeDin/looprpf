@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { logout } from '../api.jsx'
 
 const RFP_ITEMS = [
     { id: 'rfp-1', title: 'Summit Health — Patient Engagement Campaign', client: 'Summit Health', industry: 'Healthcare', reference: 'T-1052', workspace: 'Brief', status: 'Pending', reviewCount: 0 },
@@ -79,7 +80,7 @@ function HomePage(){
                     <span>
                         Admin User
                     </span>
-                    <button className="btn ghost small" data-act="logout">
+                    <button className="btn ghost small" data-act="logout" onClick={logout} type="button">
                         Log out
                     </button>
                 </div>
