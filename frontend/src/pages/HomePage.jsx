@@ -20,8 +20,15 @@ const RFP_ITEMS = [
 
     
 const ITEMS_PER_PAGE = 6
+const HOME_SECTIONS = [
+    { id: 'rfps', title: 'RFPs' },
+    { id: 'brain', title: 'Brain' },
+    { id: 'files', title: 'Files' },
+    { id: 'agents', title: 'Agents' },
+]
 
 function HomePage(){
+    const [activeSection, setActiveSection] = useState('rfps')
     const [activeFilter, setActiveFilter] = useState('all')
     const [searchQuery, setSearchQuery] = useState('')
     const [currentPage, setCurrentPage] = useState(1)
@@ -52,29 +59,40 @@ function HomePage(){
         pending: RFP_ITEMS.filter((item) => item.status === 'Pending').length,
         done: RFP_ITEMS.filter((item) => item.status === 'Done').length,
     }
+    const activeSectionTitle = activeSection === 'new-rfp'
+        ? 'New RFP'
+        : HOME_SECTIONS.find((section) => section.id === activeSection)?.title ?? 'Page'
 
     return (
         <main>
             <div className="top glass">
-                <a className="logo" href="#rfps">
+                <a
+                    className="logo"
+                    href="#rfps"
+                    onClick={(event) => {
+                        event.preventDefault()
+                        setActiveSection('rfps')
+                    }}
+                >
                     signal
                     <b>
                         78
                     </b>
                 </a>
                 <nav className="nav">
-                    <a href="#rfps" className="on">
-                        RFPs
-                    </a>
-                    <a href="#brain" className="">
-                        Brain
-                    </a>
-                    <a href="#files" className="">
-                        Files
-                    </a>
-                    <a href="#agents" className="">
-                        Agents
-                    </a>
+                    {HOME_SECTIONS.map((section) => (
+                        <a
+                            className={activeSection === section.id ? 'on' : ''}
+                            href={`#${section.id}`}
+                            key={section.id}
+                            onClick={(event) => {
+                                event.preventDefault()
+                                setActiveSection(section.id)
+                            }}
+                        >
+                            {section.title}
+                        </a>
+                    ))}
                 </nav>
                 <div className="who">
                     <span>
@@ -85,23 +103,27 @@ function HomePage(){
                     </button>
                 </div>
             </div>
-            <section className="card glass between">
-                <div>
-                    <p className="eyebrow">
-                        New-business
-                    </p>
-                    <h1>
-                        RFPs
-                    </h1>
-                    <p className="sub">
-                        Every RFP your agency is working —
-                        <b>{' '}Pending</b>{' '}ones are still in flight,
-                        <b>{' '}Done</b>{' '}ones are closed Won/Lost.
-                    </p>
-                </div>
-                <a className="btn" href="#intake">+ New RFP</a>
-            </section>
-            <section className="list glass">
+            {activeSection === 'rfps' ? (
+                <>
+                    <section className="card glass between">
+                        <div>
+                            <p className="eyebrow">
+                                New-business
+                            </p>
+                            <h1>
+                                RFPs
+                            </h1>
+                            <p className="sub">
+                                Every RFP your agency is working —
+                                <b>{' '}Pending</b>{' '}ones are still in flight,
+                                <b>{' '}Done</b>{' '}ones are closed Won/Lost.
+                            </p>
+                        </div>
+                        <button className="btn" onClick={() => setActiveSection('new-rfp')} type="button">
+                            + New RFP
+                        </button>
+                    </section>
+                    <section className="list glass">
                 <div className="between" style={{ padding: '18px 22px', borderBottom: '1px solid var(--line)' }}>
                     <div className="row">
                         <button
@@ -202,9 +224,16 @@ function HomePage(){
                         Next →
                     </button>
                 </div> 
-            </section>
-            
-            <p className="note">UI reference for the bootcamp tasks. Sample data is made up; nothing is saved.</p> 
+                    </section>
+                    <p className="note">UI reference for the bootcamp tasks. Sample data is made up; nothing is saved.</p>
+                </>
+            ) : (
+                <section className="dummy glass">
+                    <p className="eyebrow">{activeSectionTitle}</p>
+                    <h1>Coming soon</h1>
+                    <p className="sub">The {activeSectionTitle} section is coming soon.</p>
+                </section>
+            )}
         </main>
     )
 }

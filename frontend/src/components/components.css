@@ -431,6 +431,26 @@ a.item:hover{
     background-color: rgba(255, 255, 255, .3);
 }
 
+.dummy {
+    min-height: 360px;
+    margin-top: 16px;
+    padding: 48px 24px;
+    border-radius: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.dummy h1 {
+    font-size: clamp(28px, 5vw, 42px);
+}
+
+.dummy .sub {
+    margin-top: 8px;
+}
+
 .empty {
     padding: 40px 22px;
     text-align: center;
