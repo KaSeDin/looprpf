@@ -30,7 +30,6 @@ function LoginPage(){
     }
 
     return (
-        <div id="app">
             <div className="login">
                 <div className="lwrap">
                     <form className="lcard glass" id="loginForm" noValidate onSubmit={handleSubmit}>
@@ -101,7 +100,6 @@ function LoginPage(){
                 </p>
                 </div>
             </div>
-        </div>
     )
 }
 export default LoginPage;
