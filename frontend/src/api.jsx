@@ -45,8 +45,7 @@ export function clearAuthTokens() {
 
 export function logout() {
   clearAuthTokens()
-  window.history.replaceState({}, '', '/')
-  window.dispatchEvent(new PopStateEvent('popstate'))
+  window.location.replace('/')
 }
 
 export function getAuthHeaders() {
