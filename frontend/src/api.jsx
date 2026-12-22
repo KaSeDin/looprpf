@@ -43,6 +43,12 @@ export function clearAuthTokens() {
   window.localStorage.removeItem(REFRESH_TOKEN_KEY)
 }
 
+export function logout() {
+  clearAuthTokens()
+  window.history.replaceState({}, '', '/')
+  window.dispatchEvent(new PopStateEvent('popstate'))
+}
+
 export function getAuthHeaders() {
   const accessToken = getAccessToken()
   return accessToken ? { Authorization: `Bearer ${accessToken}` } : {}
