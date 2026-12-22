@@ -33,15 +33,6 @@
     --blue-bg: rgba(76, 128, 220, .16);
     --blue-ink: #2d5bb3;
 }
-@font-face {
-    font-family: 'Urbanist';
-    font-style: normal;
-    font-weight: 300;
-    font-display: swap;
-    src: url(https://fonts.gstatic.com/s/urbanist/v18/L0x-DF02iFML4hGCyMqrbS1miXK2Z7s.woff2) format('woff2');
-    unicode-range: U +0100 -02BA, U +02BD -02C5, U +02C7 -02CC, U +02CE -02D7, U +02DD -02FF, U +0304, U +0308, U +0329, U +1D00 -1DBF, U +1E00 -1E9F, U +1EF2 -1EFF, U +2020, U +20A0 -20AB, U +20AD -20C4, U +2113, U +2C60 -2C7F, U + A720-A7FF;
-}
-
 .login {
     min-height: 100vh;
     display: grid;
@@ -197,4 +188,17 @@ button, input, select, textarea {
 .hint {
     font-size: 12.5px;
     color: var(--muted);
+    margin: '14px 0 0',
+    /* color: 'rgba(255,255,255,.85)', */
+}
+
+.alert {
+    border-radius: 10px;
+    margin-top: 12px;
+    background: var(--red-bg);
+    color: var(--red-ink);
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
 }
