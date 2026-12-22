@@ -30,7 +30,6 @@ function LoginPage(){
     }
 
     return (
-        <div id="app">
             <div className="login">
                 <div className="lwrap">
                     <form className="lcard glass" id="loginForm" noValidate onSubmit={handleSubmit}>
@@ -49,6 +48,9 @@ function LoginPage(){
                         <h1>
                             Sign in to Signal78
                         </h1>
+                        {loginError && <div class="alert" role="alert">
+                            Enter your email and password.
+                        </div>}
                         <label className="fl" htmlFor="email">
                             Email
                         </label>
@@ -78,7 +80,6 @@ function LoginPage(){
                                 </svg>
                             </button>
                         </div>
-                        {loginError && <p role="alert">{loginError}</p>}
                         <button className="btn dark" type="submit" disabled={isSubmitting}>
                             {isSubmitting ? 'Signing in…' : 'Sign In →'}
                         </button>
@@ -99,7 +100,6 @@ function LoginPage(){
                 </p>
                 </div>
             </div>
-        </div>
     )
 }
 export default LoginPage;

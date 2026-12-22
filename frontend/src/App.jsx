@@ -79,7 +79,10 @@ function App() {
 
   return (
     <AppBackground>
+      <div id="app">
+
       {canRenderPage && <Page />}
+      </div>
     </AppBackground>
   )
 }
