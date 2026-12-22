@@ -11,9 +11,10 @@ from components.router import api_router
 
 _PUBLIC_PATHS = {
     "/health",
-    "/api/auth/login",
-    "/api/auth/refresh"
+    "/api/auth/login"
 }
+
+_REFRESH_PATH = "/api/auth/refresh"
 
 
 def _unauthorized_response(detail: str) -> JSONResponse:
@@ -39,26 +40,34 @@ app.add_middleware(
 
 @app.middleware("http")
 async def require_jwt_for_protected_routes(request: Request, call_next):
-    if request.method == "OPTIONS" or request.url.path.rstrip("/") in _PUBLIC_PATHS:
+    path = request.url.path.rstrip("/") or "/"
+    if request.method == "OPTIONS" or path in _PUBLIC_PATHS:
         return await call_next(request)
 
     authorization = request.headers.get("Authorization", "").split()
-    if len(authorization)!=2 or authorization[0].lower() != "bearer":
+    if len(authorization) != 2 or authorization[0].lower() != "bearer":
         return _unauthorized_response("Not authenticated")
+
+    if path == _REFRESH_PATH:
+        return await call_next(request)
 
     try:
         claims = decode_access_token(authorization[1])
     except InvalidTokenError:
         return _unauthorized_response("Invalid or expired token")
 
-    try:
-        request.state.user_id = UUID(claims["user_id"])
-    except (TypeError, ValueError):
+    user_id = claims.get("user_id")
+    role = claims.get("role")
+    if not isinstance(user_id, str) or not isinstance(role, str) or not role.strip():
         return _unauthorized_response("Invalid or expired token")
 
-    request.state.role = claims["role"]
-    response = await call_next(request)
-    return response
+    try:
+        request.state.user_id = UUID(user_id)
+        request.state.role = role
+    except ValueError:
+        return _unauthorized_response("Invalid or expired token")
+
+    return await call_next(request)
 
 
 @app.get("/health")
