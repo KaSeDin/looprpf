@@ -31,6 +31,22 @@ optional.
 
 The middleware also permits CORS `OPTIONS` preflight requests without a token.
 
+## Auth endpoint tests
+
+The auth endpoint tests use the real database and JWT implementation. Configure
+a dedicated test database and a test-only signing key before running them:
+
+```bash
+export TEST_DATABASE_URL="sqlite:////tmp/looprpf-auth-tests.db"
+export TEST_JWT_SECRET_KEY="$(openssl rand -hex 32)"
+uv run python -m unittest discover -s tests -p 'test_auth.py'
+```
+
+`TEST_DATABASE_URL` may point to a dedicated PostgreSQL test database instead.
+The tests create the schema if needed and remove the user and role they create.
+The module-scoped login fixture obtains tokens once and shares the response
+between the endpoint tests. Do not point the database variable at production.
+
 ## Backend Directory Structure
 
 ```text

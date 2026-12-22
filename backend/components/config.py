@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     jwt_refresh_token_expire_minutes: int = Field(default=60, gt=0)
     seed_admin_email: str | None = None
     seed_admin_password: SecretStr | None = None
-
+    test_database_url: SecretStr | None = None
+    test_jwt_secret_key: SecretStr | None = None
 
 settings = Settings()
