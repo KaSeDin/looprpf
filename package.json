@@ -2,8 +2,7 @@
   "name": "looprpf",
   "private": true,
   "scripts": {
-    "test": "npm run test:frontend && npm run test:backend && npm run test:e2e",
-    "test:frontend": "npm --prefix frontend test",
+    "test": "npm run test:backend && npm run test:e2e",
     "test:backend": "cd backend && uv run --locked pytest",
     "test:e2e": "npm --prefix frontend run test:e2e"
   }

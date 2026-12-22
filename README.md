@@ -28,8 +28,5 @@ npm test
 
 ## Run individual test suites
 
-```sh
-npm run test:frontend
-npm run test:backend
-npm run test:e2e
-```
+Run `npm run test:backend` for backend tests and `npm run test:e2e` for the
+frontend Playwright tests.

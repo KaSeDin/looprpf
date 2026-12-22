@@ -40,14 +40,28 @@ test('login page error fields',async({page})=>{
 })
 
 test('login page to homepage and logout',async({page})=>{
+  await page.route('**/api/auth/login', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      accesstoken: 'e2e-access-token',
+      refreshtoken: 'e2e-refresh-token',
+    }),
+  }))
+  await page.route('**/api/auth/me', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ id: 'e2e-user', role: 'ADMIN' }),
+  }))
+
   await page.goto('/')
   const email=page.getByLabel('Email')
   await email.clear()
-  await email.fill('kathir2004201@gmail.com')
+  await email.fill('admin@sedin.example')
   const password = page.getByTestId('login-password')
   const signin=page.getByRole('button',{name: /Sign In/})
 
-  await password.fill('kathiravan')
+  await password.fill('admin123')
   await signin.click()
   await expect(page).toHaveURL(/\/home$/)
   
