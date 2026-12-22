@@ -48,7 +48,7 @@ function LoginPage(){
                         <h1>
                             Sign in to Signal78
                         </h1>
-                        {loginError && <div class="alert" role="alert">
+                        {loginError && <div class="alert" role="alert" data-testid="login-error">
                             Enter your email and password.
                         </div>}
                         <label className="fl" htmlFor="email">
@@ -66,6 +66,7 @@ function LoginPage(){
                                 name="password"
                                 type={passwordVisible ? 'text' : 'password'}
                                 autoComplete="current-password"
+                                data-testid="login-password"
                             />
                             <button
                                 type="button"
