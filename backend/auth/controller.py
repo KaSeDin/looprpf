@@ -21,8 +21,5 @@ def get_user(request:Request,db:dbsession):
 
 @router.get("/refresh",response_model=dto.TokenResponse)
 def refresh_tokens(request: Request):
-    authorization = request.headers.get("Authorization", "").split()
-    if len(authorization) != 2 or authorization[0].lower() != "bearer":
-        raise exc.UnauthorizedUserError("Refresh token is required")
-
-    return services.get_access_token_from_refresh_token(authorization[1])
+    refresh_token = request.headers.get("Authorization", "").split()[1]
+    return services.get_access_token_from_refresh_token(refresh_token)
