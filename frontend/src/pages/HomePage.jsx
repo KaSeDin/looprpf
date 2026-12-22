@@ -79,7 +79,7 @@ function HomePage(){
                         78
                     </b>
                 </a>
-                <nav className="nav">
+                <nav className="nav" data-testid="home-navbar">
                     {HOME_SECTIONS.map((section) => (
                         <a
                             className={activeSection === section.id ? 'on' : ''}
@@ -89,6 +89,7 @@ function HomePage(){
                                 event.preventDefault()
                                 setActiveSection(section.id)
                             }}
+                            data-testid='navbar-items'
                         >
                             {section.title}
                         </a>
@@ -98,7 +99,7 @@ function HomePage(){
                     <span>
                         Admin User
                     </span>
-                    <button className="btn ghost small" data-act="logout" onClick={logout} type="button">
+                    <button className="btn ghost small" data-act="logout" onClick={logout} type="button" data-testid='logout-btn'>
                         Log out
                     </button>
                 </div>
@@ -110,7 +111,7 @@ function HomePage(){
                             <p className="eyebrow">
                                 New-business
                             </p>
-                            <h1>
+                            <h1 data-testid='home-heading'>
                                 RFPs
                             </h1>
                             <p className="sub">
@@ -119,7 +120,7 @@ function HomePage(){
                                 <b>{' '}Done</b>{' '}ones are closed Won/Lost.
                             </p>
                         </div>
-                        <button className="btn" onClick={() => setActiveSection('new-rfp')} type="button">
+                        <button className="btn" onClick={() => setActiveSection('new-rfp')} type="button" data-testid='new-rfp-home'>
                             + New RFP
                         </button>
                     </section>
