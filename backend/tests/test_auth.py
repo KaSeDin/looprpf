@@ -94,3 +94,37 @@ class AuthEndpointTests(unittest.TestCase):
         self.assertEqual(payload["email"], self.email)
         self.assertEqual(payload["role"], self.role_name)
         self.assertNotIn("password", payload)
+
+    def test_refresh_returns_new_access_token_and_refresh_token(self):
+        self.assertEqual(self.login_response.status_code, 200)
+        refresh_token = self.login_response.json()["refreshtoken"]
+
+        response = self.client.get(
+            "/api/auth/refresh",
+            headers={"Authorization": f"Bearer {refresh_token}"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertTrue(payload["accesstoken"])
+        self.assertEqual(payload["refreshtoken"], refresh_token)
+
+        profile_response = self.client.get(
+            "/api/auth/me",
+            headers={"Authorization": f"Bearer {payload['accesstoken']}"},
+        )
+        self.assertEqual(profile_response.status_code, 200)
+
+    def test_refresh_rejects_missing_or_non_refresh_tokens(self):
+        missing_token_response = self.client.get("/api/auth/refresh")
+        access_token_response = self.client.get(
+            "/api/auth/refresh",
+            headers={
+                "Authorization": (
+                    f"Bearer {self.login_response.json()['accesstoken']}"
+                )
+            },
+        )
+
+        self.assertEqual(missing_token_response.status_code, 401)
+        self.assertEqual(access_token_response.status_code, 401)

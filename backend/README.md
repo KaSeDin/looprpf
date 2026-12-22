@@ -2,10 +2,9 @@
 
 ## API Endpoints
 
-Protected endpoints require `Authorization: Bearer <access-token>`. If an access
-token is invalid and a refresh token is also supplied, the middleware accepts
-`Authorization: Bearer <access-token> <refresh-token>` and returns the renewed
-access token in the `X-Access-Token` response header.
+Protected endpoints require `Authorization: Bearer <access-token>`. To renew an
+access token, send the refresh token as
+`Authorization: Bearer <refresh-token>` to `/api/auth/refresh`.
 
 | Method | Endpoint | Protected | Request | Success response | Purpose |
 |---|---|---|---|---|---|
@@ -13,6 +12,7 @@ access token in the `X-Access-Token` response header.
 | `GET` | `/protected` | Yes | Bearer token | `200` `{"user_id": "...", "role": "..."}` | Return the identity and role from the access token. |
 | `GET` | `/api/auth/login` | No | JSON body: `{"email":"...", "password":"..."}` | `200` `{"accesstoken":"...", "refreshtoken":"..."}` | Authenticate a user and issue tokens. |
 | `GET` | `/api/auth/me` | Yes | Bearer token | `200` `UserResponse` | Return the authenticated user's profile. |
+| `GET` | `/api/auth/refresh` | No | Bearer refresh token | `200` `{"accesstoken":"...", "refreshtoken":"..."}` | Validate a refresh token and issue a new access token. |
 | `GET` | `/api/users/` | Yes | Bearer token | `200` `UserResponse` | Return the authenticated user's profile. |
 | `POST` | `/api/users/` | Yes | JSON body: `UserCreate` (`name`, `email`, `password`, optional `role`) | `200` `UserResponse` | Create a user. |
 | `DELETE` | `/api/users/` | Yes | Bearer token | `200` `null` | Deactivate the authenticated user's account. |

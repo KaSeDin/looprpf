@@ -9,6 +9,10 @@ export const API_ENDPOINTS = {
     path: '/api/auth/me',
     method: 'GET',
   },
+  refreshTokens: {
+    path: '/api/auth/refresh',
+    method: 'GET',
+  },
   loginUser: {
     path: '/api/auth/login',
     method: 'POST',
@@ -86,4 +90,24 @@ export function getCurrentUser() {
 export function getRefreshAuthHeaders() {
   const refreshToken = getRefreshToken()
   return refreshToken ? { Authorization: `Bearer ${refreshToken}` } : {}
+}
+
+export async function refreshAuthTokens() {
+  const endpoint = API_ENDPOINTS.refreshTokens
+  const response = await fetch(`${API_BASE_URL}${endpoint.path}`, {
+    method: endpoint.method,
+    headers: getRefreshAuthHeaders(),
+  })
+
+  if (!response.ok) {
+    throw new Error(`${endpoint.method} ${endpoint.path} failed: ${response.status} ${response.statusText}`)
+  }
+
+  const tokens = await response.json()
+  setAuthTokens({
+    accessToken: tokens.accesstoken,
+    refreshToken: tokens.refreshtoken,
+  })
+
+  return tokens
 }
