@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -57,8 +59,11 @@ async def require_jwt_for_protected_routes(request: Request, call_next):
         except InvalidTokenError:
             return _unauthorized_response("Invalid or expired token")
 
-    request.state.user_id = claims["user_id"]
-    
+    try:
+        request.state.user_id = UUID(claims["user_id"])
+    except (TypeError, ValueError):
+        return _unauthorized_response("Invalid or expired token")
+
     request.state.role = claims["role"]
     response = await call_next(request)
     if refreshed_access_token is not None:
