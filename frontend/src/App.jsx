@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react'
 import './components/components.css'
 import AppBackground from './components/AppBackground.jsx'
-import { clearAuthTokens, getAccessToken, getCurrentUser } from './api.jsx'
+import {
+  clearAuthTokens,
+  getAccessToken,
+  getCurrentUser,
+  getRefreshToken,
+  refreshAuthTokens,
+} from './api.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import { getRouteForPath, isPublicRoute } from './routes.jsx'
 
@@ -38,18 +44,26 @@ function App() {
     }
 
     async function verifyAccess() {
-      if (!getAccessToken()) {
+      if (!getAccessToken() && !getRefreshToken()) {
         if (!isLoginPath) redirectToLogin()
         return
       }
 
       try {
-        const response = await getCurrentUser()
+        let response = await getCurrentUser()
 
         if (!isCurrentRoute) return
+
         if (response.status !== 200) {
-          clearAuthTokens()
-          if (!isLoginPath) redirectToLogin()
+          await refreshAuthTokens()
+          if (!isCurrentRoute) return
+
+          response = await getCurrentUser()
+          if (!isCurrentRoute) return
+        }
+
+        if (response.status !== 200) {
+          redirectToLogin()
           return
         }
 
@@ -62,8 +76,7 @@ function App() {
         setAuthorizedPath(pathname)
       } catch {
         if (isCurrentRoute) {
-          clearAuthTokens()
-          if (!isLoginPath) redirectToLogin()
+          redirectToLogin()
         }
       }
     }
