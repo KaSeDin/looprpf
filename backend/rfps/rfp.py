@@ -34,7 +34,7 @@ class RFPOutcome(str, Enum):
     EMPTY = "Empty"
 
 
-class User(Base):
+class Rfp(Base):
     __tablename__ = "rfps"
     __table_args__ = ()
 
