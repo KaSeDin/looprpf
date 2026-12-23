@@ -5,7 +5,7 @@ import exceptions.exceptions as exc
 from sqlalchemy import (
     Boolean,
     DateTime,
-    Enum,
+    Enum as ORMEnum,
     String,
     Uuid,
     Integer,
@@ -47,13 +47,13 @@ class Rfp(Base):
     client_name: Mapped[str] = mapped_column(String(60), nullable=False)
     industry: Mapped[str] = mapped_column(String(30), nullable=False)
     stage: Mapped[RFPStage] = mapped_column(
-        Enum(RFPStage),nullable=False,default=RFPStage.WORKSPACE
+        ORMEnum(RFPStage),nullable=False,default=RFPStage.WORKSPACE
     )
     status: Mapped[RFPStatus] = mapped_column(
-        Enum(RFPStatus),nullable=False,default=RFPStatus.PENDING
+        ORMEnum(RFPStatus),nullable=False,default=RFPStatus.PENDING
     )
     outcome: Mapped[RFPOutcome] = mapped_column(
-        Enum(RFPOutcome),nullable=False,default=RFPOutcome.EMPTY
+        ORMEnum(RFPOutcome),nullable=False,default=RFPOutcome.EMPTY
     )
     items_to_review: Mapped[int] = mapped_column(Integer,default=0)
     created_at: Mapped[datetime] = mapped_column(
