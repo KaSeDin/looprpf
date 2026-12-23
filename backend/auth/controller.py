@@ -23,3 +23,7 @@ def get_user(request:Request,db:dbsession):
 def refresh_tokens(request: Request):
     refresh_token = request.headers.get("Authorization", "").split()[1]
     return services.get_access_token_from_refresh_token(refresh_token)
+
+@router.post("/signup",response_model=dto.TokenResponse)
+def signup_user(data:dto.AuthSignup,db:dbsession):
+    return services.signup_and_get_tokens(data,db)
