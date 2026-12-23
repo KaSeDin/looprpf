@@ -2,6 +2,7 @@ from uuid import uuid4
 
 import unittest
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 
 from components.config import settings
 
@@ -58,11 +59,14 @@ class AuthEndpointTests(unittest.TestCase):
         try:
             cls.client.__exit__(None, None, None)
             with cls.database.session() as db:
-                user = db.get(User, cls.user_id)
-                role = db.get(Role, cls.role_id)
-                if user is not None:
+                users = db.scalars(
+                    select(User).where(User.role_id == cls.role_id)
+                ).all()
+                for user in users:
                     db.delete(user)
-                    db.flush()
+                db.flush()
+
+                role = db.get(Role, cls.role_id)
                 if role is not None:
                     db.delete(role)
                     db.flush()
@@ -75,6 +79,26 @@ class AuthEndpointTests(unittest.TestCase):
         payload = self.login_response.json()
         self.assertTrue(payload["accesstoken"])
         self.assertTrue(payload["refreshtoken"])
+
+    def test_signup_creates_ans_returns_tokens(self):
+        name=uuid4().hex[:20]
+        email = f"auth-{name}@example.com"
+        password = "test-password"
+        response = self.client.post(
+            "/api/auth/signup",
+            json={"name":name,"email": email, "password": password, "role": self.role_name},
+        )
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertTrue(payload["accesstoken"])
+        self.assertTrue(payload["refreshtoken"])
+
+        profile_response = self.client.get(
+            "/api/auth/me",
+            headers={"Authorization": f"Bearer {payload['accesstoken']}"},
+        )
+        self.assertEqual(profile_response.status_code, 200)
+                
 
     def test_me_returns_authenticated_user(self):
         self.assertEqual(self.login_response.status_code, 200)
