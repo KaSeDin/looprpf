@@ -39,6 +39,32 @@ test('login page error fields',async({page})=>{
   await expect(error).toHaveText('Enter your email and password.')
 })
 
+test('login rejects invalid email and password before calling the API', async ({ page }) => {
+  let loginRequests = 0
+  await page.route('**/api/auth/login', async (route) => {
+    loginRequests += 1
+    await route.fulfill({ status: 401, json: { detail: 'Invalid credentials' } })
+  })
+
+  await page.goto('/')
+  const email = page.getByLabel('Email')
+  const password = page.getByTestId('login-password')
+  const signin = page.getByRole('button', { name: /Sign In/ })
+  const error = page.getByTestId('login-error')
+
+  await email.fill('not-an-email')
+  await password.fill('valid-pass')
+  await signin.click()
+  await expect(error).toHaveText('Enter your email and password.')
+  expect(loginRequests).toBe(0)
+
+  await email.fill('valid@example.com')
+  await password.fill('a'.repeat(73))
+  await signin.click()
+  await expect(error).toHaveText('Enter your email and password.')
+  expect(loginRequests).toBe(0)
+})
+
 test('login page to homepage and logout',async({page})=>{
   
   await page.goto('/')

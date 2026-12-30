@@ -8,3 +8,10 @@ class AuthLogin(BaseModel):
 class TokenResponse(BaseModel):
     accesstoken:str
     refreshtoken:str
+
+class AuthSignup(BaseModel):
+    name: str = Field(min_length=5,max_length=30)
+    email: str
+    password: str
+    role: str = Field(default="ADMIN")
+

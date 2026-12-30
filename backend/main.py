@@ -11,7 +11,8 @@ from components.router import api_router
 
 _PUBLIC_PATHS = {
     "/health",
-    "/api/auth/login"
+    "/api/auth/login",
+    "/api/auth/signup"
 }
 
 _REFRESH_PATH = "/api/auth/refresh"

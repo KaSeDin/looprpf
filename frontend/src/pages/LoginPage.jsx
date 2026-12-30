@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { login } from '../api.jsx'
+import { isValidEmail, isValidPassword } from '../utils/validators.js'
 
 function LoginPage(){
     const [passwordVisible, setPasswordVisible] = useState(false)
@@ -12,14 +13,18 @@ function LoginPage(){
         setIsSubmitting(true)
 
         const formData = new FormData(event.currentTarget)
-        const email = formData.get('email')
-        const password = formData.get('password')
+        const emailValue = formData.get('email')
+        const passwordValue = formData.get('password')
+        const email = typeof emailValue === 'string' ? emailValue.trim() : ''
+        const password = typeof passwordValue === 'string' ? passwordValue : ''
 
         try {
-            await login(
-                typeof email === 'string' ? email : '',
-                typeof password === 'string' ? password : '',
-            )
+            if (!isValidEmail(email) || !isValidPassword(password)) {
+                setLoginError('invalid')
+                return
+            }
+
+            await login(email, password)
             window.history.replaceState({}, '', '/home')
             window.dispatchEvent(new PopStateEvent('popstate'))
         } catch {

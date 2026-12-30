@@ -26,3 +26,10 @@ def get_access_token_from_refresh_token(refresh_token: str) -> dto.TokenResponse
         accesstoken=access_token,
         refreshtoken=refresh_token,
     )
+
+
+def signup_and_get_tokens(data:dto.AuthSignup,db:Session) -> dto.TokenResponse:
+    user= user_service.create_user(data,db)
+    tokens=create_tokens(user.id,user.role)
+    return dto.TokenResponse(accesstoken=tokens[0],refreshtoken=tokens[1])
+    
